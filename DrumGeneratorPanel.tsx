@@ -2412,7 +2412,11 @@ export function DrumGeneratorPanel({
     );
   }
 
-  if (!sceneContext?.hasContract) {
+  // The placeholder replaces only an empty panel. A scene can hold this panel's tracks without a contract (an
+  // agent's tool, an older or converted project); they play, so the rows still render under a notice and only
+  // adding new tracks waits for a contract.
+  const noContract = !sceneContext?.hasContract;
+  if (noContract && tracks.length === 0) {
     // Drums are neutral — importing a drum track from another scene does NOT
     // require this scene to have a contract first. Mount the modal here too so
     // the always-clickable "Import" header button stays reachable in the
@@ -2507,6 +2511,12 @@ export function DrumGeneratorPanel({
 
   return (
     <div data-testid="drum-section" className="p-2 space-y-2">
+      {noContract && (
+        <div data-testid="no-contract-notice-drum" className="text-xs text-sas-muted text-center py-1">
+          This scene has no contract: its tracks play, and new ones wait for a contract (in a new scene, or once these
+          tracks are gone).
+        </div>
+      )}
       {host.listImportableTracks && (
         <ImportTrackModal
           host={host}
