@@ -1814,9 +1814,9 @@ export function DrumGeneratorPanel({
         throw new Error('LLM returned no valid drum notes');
       }
 
-      // Pitch normalization: Tracktion's SamplerPlugin pitch-shifts the
+      // Pitch normalization: OE's SamplerPlugin pitch-shifts the
       // loaded sample by `hz(incomingNote) / hz(keyNote)` per voice
-      // (tracktion_SamplerPlugin.cpp:43-44). Our sampler is configured
+      // (OE SamplerPlugin.cpp:43-44). Our sampler is configured
       // with keyNote=60 so the sample only plays at its native pitch
       // when the incoming note is 60. The LLM tends to emit GM-ish
       // drum pitches (36 kick, 38 snare, 42 closed hat) — which would
@@ -2109,7 +2109,7 @@ export function DrumGeneratorPanel({
   }, [host, activeSceneId, loadTracks, runHatInterplay, runTomInterplay]);
 
   // --- FX Operations ----------------------------------------------------
-  // Built-in Tracktion FX were removed in SDK 3.0.0 — the FX tab now shows
+  // Built-in OE FX were removed in SDK 3.0.0 — the FX tab now shows
   // only the 3rd-party section, driven entirely by the externalFxHost prop.
   const toggleFxDrawer = useCallback((trackId: string): void => {
     setTracks(prev => prev.map(t => {
